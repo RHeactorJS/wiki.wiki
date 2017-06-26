@@ -1,0 +1,45 @@
+digraph G {
+    
+    rankdir=BT
+    fontname="Arial"
+	
+	node [ fontname="Arial" ]
+	edge [ fontname="Arial" fontsize=10 arrowsize=0.5 ]
+
+	subgraph cluster0 {
+		label = "api.networhk.net\n(Node.js)";
+		
+		networhkServer [ label="netwoRHk/server" shape=component ]
+		
+	}
+
+	subgraph cluster1 {
+		label = "app.networhk.net\n(Angular 1)";
+		
+		networhkFrontend [ label="netwoRHk/frontend" shape=component ]
+		
+	}
+
+	rheactorModels [ shape=component label="models" ]
+	rheactorValueObjects [ shape=component label="value-objects" ]
+	rheactorErrors [ shape=component label="errors" ]
+	rheactorWebApp [ shape=component label="web-app" ]
+	rheactorServer [ shape=component label="server" ]
+	rheactorEventStore [ shape=component label="event-store" ]
+	rheactorBuildViews [ shape=component label="build-views" ]
+	
+	edge [ color=blue ]
+	
+	networhkFrontend -> rheactorModels -> networhkServer [ dir=both label="REST/JSON\nEventSource" ]
+	
+	edge [ color=red ]
+	
+	rheactorServer -> networhkServer
+	rheactorWebApp -> networhkFrontend
+	
+	rheactorValueObjects -> rheactorModels
+	rheactorErrors -> rheactorModels
+	
+	rheactorEventStore -> rheactorServer
+	rheactorBuildViews -> networhkFrontend
+}

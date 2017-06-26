@@ -1,0 +1,108 @@
+digraph G {
+    
+    label="RHeactor DeepDive"
+    
+    fontname=Arial
+    rankdir=LR
+
+    node [ fontname=Arial ]
+    edge [ fontname=Arial ]
+    
+    apiClient [ shape=point ]
+    
+    subgraph cluster1 {
+        label = "express"
+        rank = same
+        apiIndex [ label="/index" shape=box ]
+        apiLogin [ label="/login" shape=box ]
+        apiUser [ label="/user/8" shape=box ]
+        apiUserName [ label="/user/8/lastname" shape=box ]
+    }
+    
+    subgraph cluster2 {
+        label = "server"
+        rank = same
+        jsonldIndex [ label="JSONLD.index()" shape=box ]
+        userRepositoryGetByEmail [ label="UserRepository.getByEmail()" shape=box ]
+        userRepositoryGetById [ label="UserRepository.getById()" shape=box ]
+        userRepositoryPersistEvent [ label="UserRepository.persistEvent()" shape=box ]
+        emitter [ label="BackendEmitter.emit()" shape=box ]
+        handler [ label="updateUserPropertyCommandHandler" shape=box ]
+        UserModelSetLastname [ label="UserModel.setLastname()" shape=box ]
+        userTransformer [ label="userTransformer()" shape=box ]
+    }
+    
+    subgraph cluster3 {
+        label = "event-store"
+        rank = same
+        AggregateRepositoryGetById [ label="AggregateRepository.getById()" shape=box ]
+        AggregateIndexFind [ label="AggregateIndex.find()" shape=box ]
+        EventStoreFetch [ label="EventStore.fetch()" shape=box ]
+        EventStorePersist [ label="EventStore.persist()" shape=box ]
+        ModelEvent [ label="ModelEvent" shape=component ]
+    }
+    
+    subgraph cluster4 {
+        label = "models"
+        rank = same
+        User [ label="User" shape=component ]
+        Link [ label="Link" shape=component ]
+        Index [ label="Index" shape=component ]
+    }
+    
+    Link -> jsonldIndex
+    Index -> jsonldIndex
+    User -> userTransformer
+        
+    AggregateRepositoryGetById -> EventStoreFetch
+    EventStoreFetch -> AggregateRepositoryGetById [ label="ModelEvent[]" ]
+    ModelEvent -> EventStoreFetch
+    
+    Redis [ shape=cylinder ]
+    
+    edge [ color=blue ]
+
+    apiClient -> apiIndex [ label="GET" ]
+    apiIndex -> jsonldIndex
+    jsonldIndex -> apiIndex [ label="Index" ]
+    apiIndex -> apiClient [ label="200 OK: Index" ]
+    
+    edge [ color=cyan ]
+    
+    apiClient -> apiLogin [ label="POST" ]
+    apiLogin -> userRepositoryGetByEmail
+    userRepositoryGetByEmail -> apiLogin [ label="UserModel" ]
+    apiLogin -> apiClient [ label="201 Created: JsonWebToken" ]
+    userRepositoryGetByEmail -> AggregateIndexFind
+    AggregateIndexFind -> userRepositoryGetByEmail [ label="AggregateRoot" ]
+    AggregateIndexFind -> AggregateRepositoryGetById
+    AggregateRepositoryGetById -> AggregateIndexFind [ label="AggregateRoot" ]
+    
+    edge [ color=red ]
+    
+    apiClient -> apiUser [ label="GET" ]
+    apiUser -> userRepositoryGetById
+    userRepositoryGetById -> apiUser [ label="UserModel" ]
+    userRepositoryGetById -> AggregateRepositoryGetById
+    AggregateRepositoryGetById -> userRepositoryGetById [label="AggregateRoot" ]
+    Redis -> EventStoreFetch
+    apiUser -> apiClient [ label="200 OK: User" ]
+    userTransformer -> apiUser [ label="User" ]
+    apiUser -> userTransformer [ label="UserModel" ]
+ 
+    edge [ color=green ]
+    
+    apiClient -> apiUserName [ label="PUT\nAuthorization: Bearer …" ]
+    apiUserName -> apiClient [ label="204 No Content" ]
+    apiUserName -> userRepositoryGetById [ dir=both label="UserModel" ]
+    apiUserName -> emitter [ label="UpdateUserPropertyCommand" ]
+    emitter -> handler [ label="UpdateUserPropertyCommand" ]
+    handler -> UserModelSetLastname [ label="lastname, author" ]
+    UserModelSetLastname -> handler [ label="ModelEvent" ]
+    handler -> userRepositoryPersistEvent -> EventStorePersist [ label="ModelEvent" ]
+    EventStorePersist -> Redis
+    handler -> emitter [ label="ModelEvent" ]
+    emitter -> apiUserName [ label="ModelEvent" ]
+    
+	
+}
