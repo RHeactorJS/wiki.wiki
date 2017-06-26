@@ -86,6 +86,15 @@ Read more about the design principles of the REST API [here](https://github.com/
 [![Build Status](https://travis-ci.org/RHeactorJS/image-service.svg?branch=master)](https://travis-ci.org/RHeactorJS/image-service)
 [![Test Coverage](https://codeclimate.com/github/RHeactorJS/image-service/badges/coverage.svg)](https://codeclimate.com/github/RHeactorJS/image-service/coverage)
 [![Code Climate](https://codeclimate.com/github/RHeactorJS/image-service/badges/gpa.svg)](https://codeclimate.com/github/RHeactorJS/image-service)
+* [`template-mailer-aws-lambda`](https://github.com/RHeactorJS/template-mailer-aws-lambda#readme)
+[![npm version](https://img.shields.io/npm/v/@rheactorjs/template-mailer-aws-lambda.svg)](https://www.npmjs.com/package/@rheactorjs/template-mailer-aws-lambda)
+[![Build Status](https://travis-ci.org/RHeactorJS/template-mailer-aws-lambda.svg?branch=master)](https://travis-ci.org/RHeactorJS/template-mailer-aws-lambda)
+[![Code Climate](https://codeclimate.com/github/RHeactorJS/template-mailer-aws-lambda/badges/gpa.svg)](https://codeclimate.com/github/RHeactorJS/template-mailer-aws-lambda)
+* [`template-mailer-client`](https://github.com/RHeactorJS/template-mailer-client#readme)
+[![npm version](https://img.shields.io/npm/v/@rheactorjs/template-mailer-client.svg)](https://www.npmjs.com/package/@rheactorjs/template-mailer-client)
+[![Build Status](https://travis-ci.org/RHeactorJS/template-mailer-client.svg?branch=master)](https://travis-ci.org/RHeactorJS/template-mailer-client)
+[![Test Coverage](https://codeclimate.com/github/RHeactorJS/template-mailer-client/badges/coverage.svg)](https://codeclimate.com/github/RHeactorJS/template-mailer-client/coverage)
+[![Code Climate](https://codeclimate.com/github/RHeactorJS/template-mailer-client/badges/gpa.svg)](https://codeclimate.com/github/RHeactorJS/template-mailer-client)
 
 ## System requirements
 
