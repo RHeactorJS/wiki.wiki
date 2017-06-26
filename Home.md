@@ -23,12 +23,12 @@ Read more about the design principles of the REST API [here](https://github.com/
 ### Server side
 
 * [`server`](https://github.com/RHeactorJS/server#readme) 
-[![npm version](https://img.shields.io/npm/v/server.svg)](https://www.npmjs.com/package/server)
+[![npm version](https://img.shields.io/npm/v/@rheactorjs/server.svg)](https://www.npmjs.com/package/@rheactorjs/server)
 [![Build Status](https://travis-ci.org/RHeactorJS/server.svg?branch=master)](https://travis-ci.org/RHeactorJS/server)
 [![Test Coverage](https://codeclimate.com/github/RHeactorJS/server/badges/coverage.svg)](https://codeclimate.com/github/RHeactorJS/server/coverage)
 [![Code Climate](https://codeclimate.com/github/RHeactorJS/server/badges/gpa.svg)](https://codeclimate.com/github/RHeactorJS/server)
 * [`event-store`](https://github.com/RHeactorJS/event-store#readme)
-[![npm version](https://img.shields.io/npm/v/event-store.svg)](https://www.npmjs.com/package/event-store)
+[![npm version](https://img.shields.io/npm/v/@rheactorjs/event-store.svg)](https://www.npmjs.com/package/@rheactorjs/event-store)
 [![Build Status](https://travis-ci.org/RHeactorJS/event-store.svg?branch=master)](https://travis-ci.org/RHeactorJS/event-store)
 [![Test Coverage](https://codeclimate.com/github/RHeactorJS/event-store/badges/coverage.svg)](https://codeclimate.com/github/RHeactorJS/event-store/coverage)
 [![Code Climate](https://codeclimate.com/github/RHeactorJS/event-store/badges/gpa.svg)](https://codeclimate.com/github/RHeactorJS/event-store)
@@ -36,24 +36,24 @@ Read more about the design principles of the REST API [here](https://github.com/
 ### Frontend
 
 * [`web-app`](https://github.com/RHeactorJS/web-app#readme)
-[![npm version](https://img.shields.io/npm/v/web-app.svg)](https://www.npmjs.com/package/web-app)
+[![npm version](https://img.shields.io/npm/v/@rheactorjs/web-app.svg)](https://www.npmjs.com/package/@rheactorjs/web-app)
 [![Build Status](https://travis-ci.org/RHeactorJS/web-app.svg?branch=master)](https://travis-ci.org/RHeactorJS/web-app)
 [![Test Coverage](https://codeclimate.com/github/RHeactorJS/web-app/badges/coverage.svg)](https://codeclimate.com/github/RHeactorJS/web-app/coverage)
 [![Code Climate](https://codeclimate.com/github/RHeactorJS/web-app/badges/gpa.svg)](https://codeclimate.com/github/RHeactorJS/web-app)
 * [`build-views`](https://github.com/RHeactorJS/build-views#readme)
-[![npm version](https://img.shields.io/npm/v/build-views.svg)](https://www.npmjs.com/package/build-views)
+[![npm version](https://img.shields.io/npm/v/@rheactorjs/build-views.svg)](https://www.npmjs.com/package/@rheactorjs/build-views)
 [![Build Status](https://travis-ci.org/RHeactorJS/build-views.svg?branch=master)](https://travis-ci.org/RHeactorJS/build-views)
 [![Code Climate](https://codeclimate.com/github/RHeactorJS/build-views/badges/gpa.svg)](https://codeclimate.com/github/RHeactorJS/build-views)
 
 ### Domain Models
 
 * [`value-objects`](https://github.com/RHeactorJS/value-objects#readme)
-[![npm version](https://img.shields.io/npm/v/value-objects.svg)](https://www.npmjs.com/package/value-objects)
+[![npm version](https://img.shields.io/npm/v/@rheactorjs/value-objects.svg)](https://www.npmjs.com/package/@rheactorjs/value-objects)
 [![Build Status](https://travis-ci.org/RHeactorJS/value-objects.svg?branch=master)](https://travis-ci.org/RHeactorJS/value-objects)
 [![Test Coverage](https://codeclimate.com/github/RHeactorJS/value-objects/badges/coverage.svg)](https://codeclimate.com/github/RHeactorJS/value-objects/coverage)
 [![Code Climate](https://codeclimate.com/github/RHeactorJS/value-objects/badges/gpa.svg)](https://codeclimate.com/github/RHeactorJS/value-objects)
 * [`models`](https://github.com/RHeactorJS/models#readme)
-[![npm version](https://img.shields.io/npm/v/models.svg)](https://www.npmjs.com/package/models)
+[![npm version](https://img.shields.io/npm/v/@rheactorjs/models.svg)](https://www.npmjs.com/package/@rheactorjs/models)
 [![Build Status](https://travis-ci.org/RHeactorJS/models.svg?branch=master)](https://travis-ci.org/RHeactorJS/models)
 [![Test Coverage](https://codeclimate.com/github/RHeactorJS/models/badges/coverage.svg)](https://codeclimate.com/github/RHeactorJS/models/coverage)
 [![Code Climate](https://codeclimate.com/github/RHeactorJS/models/badges/gpa.svg)](https://codeclimate.com/github/RHeactorJS/models)
@@ -66,7 +66,7 @@ Read more about the design principles of the REST API [here](https://github.com/
 ### Testing
 
 * [`yadda-feature-runner`](https://github.com/RHeactorJS/yadda-feature-runner#readme)
-[![npm version](https://img.shields.io/npm/v/yadda-feature-runner.svg)](https://www.npmjs.com/package/yadda-feature-runner)
+[![npm version](https://img.shields.io/npm/v/@rheactorjs/yadda-feature-runner.svg)](https://www.npmjs.com/package/@rheactorjs/yadda-feature-runner)
 [![Build Status](https://travis-ci.org/RHeactorJS/yadda-feature-runner.svg?branch=master)](https://travis-ci.org/RHeactorJS/yadda-feature-runner)
 [![Code Climate](https://codeclimate.com/github/RHeactorJS/yadda-feature-runner/badges/gpa.svg)](https://codeclimate.com/github/RHeactorJS/yadda-feature-runner)
 * [`bdd-contexts`](https://github.com/RHeactorJS/bdd-contexts#readme)
