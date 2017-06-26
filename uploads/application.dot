@@ -20,26 +20,26 @@ digraph G {
 		
 	}
 
-	rheactorModels [ shape=component label="models" ]
-	rheactorValueObjects [ shape=component label="value-objects" ]
-	rheactorErrors [ shape=component label="errors" ]
-	rheactorWebApp [ shape=component label="web-app" ]
-	rheactorServer [ shape=component label="server" ]
-	rheactorEventStore [ shape=component label="event-store" ]
-	rheactorBuildViews [ shape=component label="build-views" ]
+	rheactorjsModels [ shape=component label="models" ]
+	rheactorjsValueObjects [ shape=component label="value-objects" ]
+	rheactorjsErrors [ shape=component label="errors" ]
+	rheactorjsWebApp [ shape=component label="web-app" ]
+	rheactorjsServer [ shape=component label="server" ]
+	rheactorjsEventStore [ shape=component label="event-store" ]
+	rheactorjsBuildViews [ shape=component label="build-views" ]
 	
 	edge [ color=blue ]
 	
-	networhkFrontend -> rheactorModels -> networhkServer [ dir=both label="REST/JSON\nEventSource" ]
+	networhkFrontend -> rheactorjsModels -> networhkServer [ dir=both label="REST/JSON\nEventSource" ]
 	
 	edge [ color=red ]
 	
-	rheactorServer -> networhkServer
-	rheactorWebApp -> networhkFrontend
+	rheactorjsServer -> networhkServer
+	rheactorjsWebApp -> networhkFrontend
 	
-	rheactorValueObjects -> rheactorModels
-	rheactorErrors -> rheactorModels
+	rheactorjsValueObjects -> rheactorjsModels
+	rheactorjsErrors -> rheactorjsModels
 	
-	rheactorEventStore -> rheactorServer
-	rheactorBuildViews -> networhkFrontend
+	rheactorjsEventStore -> rheactorjsServer
+	rheactorjsBuildViews -> networhkFrontend
 }

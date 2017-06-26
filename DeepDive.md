@@ -1,4 +1,4 @@
-The following example shows how a typical operation is handled in an [RHeactor application](./). You can find the test case for it [here](https://github.com/RHeactorJS/server/blob/master/features/NameChange.feature).
+The following example shows how a typical operation is handled in an [RHeactorJS application](./). You can find the test case for it [here](https://github.com/RHeactorJS/server/blob/master/features/NameChange.feature).
 
 ## Diagram
 
@@ -16,7 +16,7 @@ The login endpoint needs to be discovered:
 
     GET https://api.networhk.net/api
     < HTTP/1.1 200 OK
-    < Content-Type: application/vnd.resourceful-humans.networhk.v2+json; charset=utf-8
+    < Content-Type: application/vnd.rheactorjs.networhk.v2+json; charset=utf-8
     
 ```json
 {
@@ -91,14 +91,14 @@ which is returned as a JSON string using the `toJSON()` method of the [`Index`](
 When we send our credentials to the URL
 
     curl 'https://api.networhk.net/api/login' \
-    -H 'Content-Type: application/vnd.resourceful-humans.networhk.v2+json; charset=UTF-8' \
-    -H 'Accept: application/vnd.resourceful-humans.networhk.v2+json' \
+    -H 'Content-Type: application/vnd.rheactorjs.networhk.v2+json; charset=UTF-8' \
+    -H 'Accept: application/vnd.rheactorjs.networhk.v2+json' \
     --data-binary '{"email":"alex@example.com","password":"secret"}'
 
 we receive a [JSONWebToken](https://jwt.io) in the response
 
     < HTTP/1.1 201 Created
-    < Content-Type: application/vnd.resourceful-humans.networhk.v2+json; charset=utf-8
+    < Content-Type: application/vnd.rheactorjs.networhk.v2+json; charset=utf-8
 
 ```json
 {
@@ -198,9 +198,9 @@ We take the `sub` and GET it, providing the token string in the `Authorization` 
 
     POST 'https://api.networhk.net/api/user/8'
     > Authorization: Bearer eyJhb…'
-    > Accept: application/vnd.resourceful-humans.networhk.v2+json
+    > Accept: application/vnd.rheactorjs.networhk.v2+json
     < HTTP/1.1 200 OK
-    < Content-Type: application/vnd.resourceful-humans.networhk.v2+json; charset=utf-8
+    < Content-Type: application/vnd.rheactorjs.networhk.v2+json; charset=utf-8
 
 
 ```json
@@ -268,8 +268,8 @@ We look for the `update-lastname` in the profiles `$links` and update it:
 
     PUT https://api.networhk.net/api/user/8/lastname
     > Authorization: Bearer eyJhb…
-    > Content-Type: application/vnd.resourceful-humans.networhk.v2+json; charset=UTF-8
-    > Accept: application/vnd.resourceful-humans.networhk.v2+json
+    > Content-Type: application/vnd.rheactorjs.networhk.v2+json; charset=UTF-8
+    > Accept: application/vnd.rheactorjs.networhk.v2+json
     > If-Match: 30
     > 
     > {"value":"Doe"}
@@ -281,12 +281,12 @@ We look for the `update-lastname` in the profiles `$links` and update it:
     > …
     > If-Match: 29
     < HTTP/1.1 409 Conflict
-    < Content-Type: application/vnd.resourceful-humans.networhk.v2+json; charset=utf-8
+    < Content-Type: application/vnd.rheactorjs.networhk.v2+json; charset=utf-8
 ```json
 {
     "$context": "https://www.ietf.org/id/draft-ietf-appsawg-http-problem-01.txt",
     "$contextVersion": 1,
-    "type": "https://github.com/RHeactor/nucleus/wiki/HttpProblem#409?title=ConflictError&detail=ConflictError%3A%20UserModel%20%228%22%20has%20been%20modified.%20Your%20version%20is%2029%20our%20version%20is%20030",
+    "type": "https://github.com/RHeactorJS/nucleus/wiki/HttpProblem#409?title=ConflictError&detail=ConflictError%3A%20UserModel%20%228%22%20has%20been%20modified.%20Your%20version%20is%2029%20our%20version%20is%20030",
     "title": "ConflictError",
     "status": 409,
     "detail": "ConflictError: UserModel \"8\" has been modified. Your version is 29 our version is 30"

@@ -1,6 +1,6 @@
 digraph G {
     
-    label="RHeactor DeepDive"
+    label="RHeactorJS DeepDive"
     
     fontname=Arial
     rankdir=LR

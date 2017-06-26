@@ -1,4 +1,4 @@
-**RHeactor** is the name for the shared components for :lock:[netwoRHk](https://github.com/ResourcefulHumans/netwoRHk) and :lock:[caRHds](https://github.com/ResourcefulHumans/caRHds).
+**RHeactorJS** is the name for the shared components for :lock:[netwoRHk](https://github.com/ResourcefulHumans/netwoRHk) and :lock:[caRHds](https://github.com/ResourcefulHumans/caRHds).
 
 Sharing components enables applications to only contain their specific domain code, but keep the *plumbing* in external libraries.
 
@@ -89,7 +89,7 @@ Read more about the design principles of the REST API [here](https://github.com/
 
 ## System requirements
 
-All RHeactor applications are developed using the fairly recent version of Node.js.  
+All RHeactorJS applications are developed using the fairly recent version of Node.js.  
 Currently we work with Node.js 7.
 
 For persistence you need [Redis](https://redis.io/). For local development it's assumed that redis is running with the default settings and no password.
@@ -98,4 +98,4 @@ We run them on AWS with ElasticBeanstalk, ElastiCache (Redis), Lambda, CloudFron
 
 ## License
 
-All RHeactor components are published under the MIT license.
+All RHeactorJS components are published under the MIT license.
